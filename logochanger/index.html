@@ -3,512 +3,176 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Logo Studio & Customizer - Telugu Delicacies</title>
-  <meta name="description" content="Professional vector logo customizer, color grading studio, and mockup export tool for Telugu Delicacies and regional artisan brands.">
-  
-  <!-- Modern Typography from Google Fonts -->
+  <title>Logo Studio - Telugu Delicacies Family</title>
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Modular Stylesheet -->
   <link rel="stylesheet" href="./styles/main.css">
 </head>
 <body>
-  <div class="app-container">
-    
-    <!-- Top Studio Header -->
-    <header class="app-header">
-      <div class="brand-section">
-        <div class="brand-icon" title="Telugu Delicacies Studio">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-            <polyline points="2 17 12 22 22 17"/>
-            <polyline points="2 12 12 17 22 12"/>
-          </svg>
-        </div>
+  <div class="studio-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-badge">TD</div>
         <div>
-          <h1 class="brand-title">Logo Studio Pro</h1>
+          <h1>Logo Studio</h1>
+          <p>Prebaked brand variants, custom layer colours &amp; HD vector/raster export</p>
         </div>
-        <span class="brand-tag">v2.0 Rebuild</span>
       </div>
-
-      <div class="header-actions">
-        <!-- Undo / Redo Buttons -->
-        <button id="btnHeaderUndo" class="stage-btn" data-tooltip="Undo (Ctrl+Z)" aria-label="Undo">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="1 4 1 10 7 10"/>
-            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
-          </svg>
-        </button>
-        <button id="btnHeaderRedo" class="stage-btn" data-tooltip="Redo (Ctrl+Y)" aria-label="Redo">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 4 23 10 17 10"/>
-            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-          </svg>
-        </button>
-
-        <span class="status-pill">
-          <span class="status-dot active"></span>
-          Vector Engine Active
-        </span>
-      </div>
+      <a href="../admin.html" class="back-link">← Back to Admin</a>
     </header>
 
-    <!-- Main Studio Workspace Grid -->
-    <main class="app-workspace">
-      
-      <!-- Left Sidebar: Controls & Layer Management -->
-      <aside class="control-sidebar">
-        
-        <!-- Sidebar Navigation Tabs -->
-        <nav class="sidebar-tabs" role="tablist">
-          <button class="tab-btn active" data-tab="logos" title="Select or Upload Logo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="7"/>
-              <rect x="14" y="3" width="7" height="7"/>
-              <rect x="14" y="14" width="7" height="7"/>
-              <rect x="3" y="14" width="7" height="7"/>
-            </svg>
-            <span>Logos</span>
-          </button>
-          
-          <button class="tab-btn" data-tab="colors" title="Adjust Colors & Palettes">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M12 2a7 7 0 0 0 7 7c0 2-2 3-2 3s-1 1-1 3c0 2 2 3 2 3a7 7 0 0 1-6 2"/>
-            </svg>
-            <span>Colors</span>
-          </button>
-
-          <button class="tab-btn" data-tab="adjust" title="Transform & Geometry">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 3 21 3 21 9"/>
-              <polyline points="9 21 3 21 3 15"/>
-              <line x1="21" y1="3" x2="14" y2="10"/>
-              <line x1="3" y1="21" x2="10" y2="14"/>
-            </svg>
-            <span>Adjust</span>
-          </button>
-
-          <button class="tab-btn" data-tab="effects" title="3D & Ambient Effects">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
-            </svg>
-            <span>Effects</span>
-          </button>
-
-          <button class="tab-btn" data-tab="mockups" title="Packaging & Mockups">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-              <line x1="12" y1="22.08" x2="12" y2="12"/>
-            </svg>
-            <span>Mockups</span>
-          </button>
-
-          <button class="tab-btn" data-tab="export" title="Export High-Res Files">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="7 10 12 15 17 10"/>
-              <line x1="12" y1="15" x2="12" y2="3"/>
-            </svg>
-            <span>Export</span>
-          </button>
-        </nav>
-
-        <!-- Sidebar Tab Panels Content -->
-        <div class="tab-panel-container">
-          
-          <!-- TAB 1: LOGOS -->
-          <div id="panel-logos" class="tab-panel active">
-            <div class="control-card">
-              <div class="card-title-row">
-                <span class="card-title">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-                  Brandmark Library
-                </span>
-                <button id="btnConfigureLogoElements" class="palette-chip" title="Inspect, rename, and configure modifiable elements">⚙ Configure</button>
-              </div>
-              <div id="logoGrid" class="logo-grid">
-                <!-- Dynamically populated -->
-              </div>
-            </div>
-
-            <div class="control-card">
-              <div class="card-title-row">
-                <span class="card-title">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                  Custom Vector Upload
-                </span>
-              </div>
-              <div id="uploadDropzone" class="upload-dropzone">
-                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
-                  <path d="M12 12v9"/>
-                  <path d="m16 16-4-4-4 4"/>
-                </svg>
-                <span class="upload-text">Click or drag & drop SVG file</span>
-                <span class="upload-subtext">Auto-detects colors, fills & paths</span>
-                <input type="file" id="svgFileInput" accept=".svg,image/svg+xml" style="display: none;">
-              </div>
-            </div>
+    <main class="workspace">
+      <!-- Left: Controls Panel -->
+      <section class="controls-panel">
+        <!-- Step 1: Select Brand -->
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-num">1</span>
+            <h2>Select Brand</h2>
+            <label class="upload-chip" for="svgFileInput" title="Upload a custom SVG file">
+              + Upload SVG
+              <input type="file" id="svgFileInput" accept=".svg,image/svg+xml" hidden>
+            </label>
           </div>
-
-          <!-- TAB 2: COLORS -->
-          <div id="panel-colors" class="tab-panel">
-            <div class="control-card">
-              <div class="card-title-row">
-                <span class="card-title">Curated Palettes</span>
-              </div>
-              <div id="palettePresets" class="palette-presets">
-                <!-- Dynamically populated -->
-              </div>
-            </div>
-
-            <div class="control-card">
-              <div class="card-title-row">
-                <span class="card-title">Vector Layer Colors & Strokes</span>
-                <button id="btnConfigureColorsElements" class="palette-chip" title="Rename or toggle modifiable layers">⚙ Rename / Configure</button>
-              </div>
-              <div id="colorElementsList" class="color-elements-list">
-                <!-- Dynamically populated based on active SVG layers -->
-              </div>
-            </div>
+          <div id="brandGrid" class="logo-grid">
+            <!-- Populated dynamically -->
           </div>
-
-          <!-- TAB 3: ADJUST / GEOMETRY -->
-          <div id="panel-adjust" class="tab-panel">
-            <div class="control-card">
-              <div class="card-title-row">
-                <span class="card-title">Scale & Geometry</span>
-                <button id="resetTransformBtn" class="palette-chip" title="Reset transforms">Reset</button>
-              </div>
-
-              <!-- Scale Slider -->
-              <div class="slider-group">
-                <div class="slider-label-row">
-                  <span>Logo Scale</span>
-                  <input id="scaleInput" type="text" class="slider-val-input" value="100%" title="Type scale percentage (e.g. 120%)">
-                </div>
-                <input id="scaleSlider" type="range" class="range-slider" min="0.2" max="2.5" step="0.05" value="1">
-              </div>
-
-              <!-- Rotation Slider -->
-              <div class="slider-group">
-                <div class="slider-label-row">
-                  <span>Rotation</span>
-                  <input id="rotateInput" type="text" class="slider-val-input" value="0°" title="Type rotation degrees (e.g. 45°)">
-                </div>
-                <input id="rotateSlider" type="range" class="range-slider" min="-180" max="180" step="1" value="0">
-              </div>
-
-              <!-- Opacity Slider -->
-              <div class="slider-group">
-                <div class="slider-label-row">
-                  <span>Opacity</span>
-                  <input id="opacityInput" type="text" class="slider-val-input" value="100%" title="Type opacity percentage (e.g. 80%)">
-                </div>
-                <input id="opacitySlider" type="range" class="range-slider" min="0.1" max="1" step="0.02" value="1">
-              </div>
-
-              <!-- Flip Actions -->
-              <div style="display: flex; gap: 8px; margin-top: 4px;">
-                <button id="flipHBtn" class="btn-secondary-action" style="flex: 1;">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 7 5 5-5 5V7"/><path d="m21 7-5 5 5 5V7"/><path d="M12 20v2"/><path d="M12 14v2"/><path d="M12 8v2"/><path d="M12 2v2"/></svg>
-                  Flip Horizontal
-                </button>
-                <button id="flipVBtn" class="btn-secondary-action" style="flex: 1;">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 3 5 5 5-5H7"/><path d="m7 21 5-5 5 5H7"/><path d="M20 12h2"/><path d="M14 12h2"/><path d="M8 12h2"/><path d="M2 12h2"/></svg>
-                  Flip Vertical
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 4: EFFECTS -->
-          <div id="panel-effects" class="tab-panel">
-            <div class="control-card">
-              <div class="card-title-row">
-                <span class="card-title">Visual Enhancements</span>
-              </div>
-              <div class="effects-grid">
-                <button class="effect-toggle-btn active" data-effect="shadow">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></svg>
-                  <span>Drop Shadow</span>
-                </button>
-
-                <button class="effect-toggle-btn" data-effect="tilt">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 3 3 18"/><path d="m15 3 3 18"/></svg>
-                  <span>3D Tilt Angle</span>
-                </button>
-
-                <button class="effect-toggle-btn" data-effect="glow">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                  <span>Neon Glow</span>
-                </button>
-
-                <button class="effect-toggle-btn" data-effect="sheen">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                  <span>Gold Sheen</span>
-                </button>
-
-                <button class="effect-toggle-btn" data-effect="emboss">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                  <span>Soft Emboss</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 5: MOCKUPS & PACKAGING -->
-          <div id="panel-mockups" class="tab-panel">
-            <div class="control-card">
-              <div class="card-title-row">
-                <span class="card-title">Packaging Environments</span>
-              </div>
-              <div id="portalPresetsGrid" class="portal-presets-grid">
-                <!-- Dynamically populated -->
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 6: EXPORT CENTER -->
-          <div id="panel-export" class="tab-panel">
-            <div class="control-card">
-              <div class="card-title-row">
-                <span class="card-title">Output Format</span>
-              </div>
-              <div class="export-formats-grid">
-                <button class="format-pill-btn active" data-format="png">
-                  <span>PNG</span>
-                  <span class="format-ext">Raster / Alpha</span>
-                </button>
-                <button class="format-pill-btn" data-format="svg">
-                  <span>SVG</span>
-                  <span class="format-ext">Pure Vector</span>
-                </button>
-                <button class="format-pill-btn" data-format="jpg">
-                  <span>JPG</span>
-                  <span class="format-ext">Solid Card</span>
-                </button>
-                <button class="format-pill-btn" data-format="webp">
-                  <span>WebP</span>
-                  <span class="format-ext">Modern Web</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="control-card">
-              <div class="card-title-row">
-                <span class="card-title">Resolution Scale</span>
-              </div>
-              <div class="scale-selector-grid">
-                <button class="scale-btn" data-scale="1">1x Web</button>
-                <button class="scale-btn active" data-scale="2">2x HD</button>
-                <button class="scale-btn" data-scale="4">4x Print</button>
-                <button class="scale-btn" data-scale="8">8x Studio</button>
-              </div>
-
-              <!-- JPG / WebP Quality Slider (dynamically toggled) -->
-              <div id="qualityControlRow" class="slider-group" style="display: none; margin-top: 8px;">
-                <div class="slider-label-row">
-                  <span>Image Quality</span>
-                  <span id="exportQualityBadge" class="slider-val-badge">95%</span>
-                </div>
-                <input id="exportQualitySlider" type="range" class="range-slider" min="0.5" max="1" step="0.05" value="0.95">
-              </div>
-            </div>
-
-            <!-- Export Buttons -->
-            <div class="export-actions">
-              <button id="btnPrimaryExport" class="btn-primary-export">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>
-                Download Master Asset
-              </button>
-
-              <button id="btnCopyClipboard" class="btn-secondary-action">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                </svg>
-                Copy HD PNG to Clipboard (Ctrl+C)
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </aside>
-
-      <!-- Right Main Stage: Interactive Canvas Viewport -->
-      <section id="previewStage" class="preview-stage">
-        
-        <!-- Floating Canvas Toolbar -->
-        <div class="stage-toolbar">
-          <button id="btnToggleGrid" class="stage-btn active" data-tooltip="Toggle Transparency Grid">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
-          </button>
-          <button id="btnZoomOut" class="stage-btn" data-tooltip="Zoom Out (-)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-          </button>
-          <span id="stageZoomText" class="stage-zoom-text">100%</span>
-          <button id="btnZoomIn" class="stage-btn" data-tooltip="Zoom In (+)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-          </button>
-          <button id="btnZoomReset" class="stage-btn" data-tooltip="Center & Reset View (0)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg>
-          </button>
         </div>
 
-        <!-- Floating Stage Bottom Info -->
-        <div class="stage-info-pill">
-          <span>Dimensions: <strong id="stageDimensionsBadge">800 × 800 px</strong></span>
-          <span>•</span>
-          <span>Vector Precision: <strong>Scalable</strong></span>
+        <!-- Step 2: Prebaked Variant -->
+        <div id="variantCard" class="step-card">
+          <div class="step-header">
+            <span class="step-num">2</span>
+            <h2>Prebaked Variant</h2>
+            <span id="variantCountBadge" class="res-badge">5 official</span>
+          </div>
+          <div id="variantGrid" class="variant-grid">
+            <!-- Populated dynamically -->
+          </div>
+          <p id="variantDesc" class="variant-desc"></p>
         </div>
 
-        <!-- Interactive Canvas Viewport -->
-        <div id="viewportWrapper" class="viewport-wrapper canvas-checkerboard">
-          
-          <!-- Artboard Container with Packaging Texture -->
-          <div id="artboardBox" class="artboard-box portal-env-dark-box" style="padding: 60px;">
-            <div class="metallic-sheen-layer"></div>
-            <!-- SVG Mounted Here -->
+        <!-- Step 3: Customize Colours -->
+        <div id="colorCard" class="step-card">
+          <div class="step-header">
+            <span class="step-num">3</span>
+            <h2>Customize Colours</h2>
+            <button type="button" id="resetColorsBtn" class="reset-chip" title="Reset to variant default colours">
+              ↺ Reset
+            </button>
           </div>
 
+          <div class="segmented-control segmented-2">
+            <button type="button" class="seg-btn active" data-colormode="layers">Layer Colours</button>
+            <button type="button" class="seg-btn" data-colormode="tint">Quick Mono Tint</button>
+          </div>
+
+          <!-- Per-Layer Color Pickers -->
+          <div id="layerColorsPanel" class="color-panel">
+            <div id="layerColorList" class="layer-color-list">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Quick Monochrome Tint -->
+          <div id="quickTintPanel" class="color-panel" style="display: none;">
+            <span class="sub-label">Recolor entire active variant to one colour</span>
+            <div id="quickTintSwatches" class="mono-swatches">
+              <!-- Populated dynamically -->
+            </div>
+            <div class="custom-tint-row">
+              <label class="custom-color-chip active" title="Pick any custom tint colour">
+                <input type="color" id="tintColorPicker" value="#111111">
+                <span>Custom</span>
+              </label>
+              <input type="text" id="tintHexInput" class="hex-input" value="#111111" maxlength="7" aria-label="Custom tint hex">
+            </div>
+          </div>
         </div>
 
-        <!-- Loading Overlay -->
-        <div id="stageLoader" class="stage-loader">
-          <div class="spinner"></div>
-          <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Rendering Vector Engine...</span>
+        <!-- Step 4: Output Type & Resolution -->
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-num">4</span>
+            <h2>Export Format &amp; Size</h2>
+            <span id="resolutionReadout" class="res-badge">1400 × 1396 px</span>
+          </div>
+          <div class="pill-grid" style="margin-bottom: 10px;">
+            <button type="button" class="pill-btn active" data-format="png">
+              <strong>PNG</strong>
+              <span>Transparent</span>
+            </button>
+            <button type="button" class="pill-btn" data-format="svg">
+              <strong>SVG</strong>
+              <span>Vector</span>
+            </button>
+            <button type="button" class="pill-btn" data-format="jpg">
+              <strong>JPG</strong>
+              <span>White BG</span>
+            </button>
+            <button type="button" class="pill-btn" data-format="webp">
+              <strong>WebP</strong>
+              <span>Web Ready</span>
+            </button>
+          </div>
+          <div id="resolutionRow" class="pill-grid">
+            <button type="button" class="pill-btn" data-scale="1">
+              <strong>1x</strong>
+              <span>Spec</span>
+            </button>
+            <button type="button" class="pill-btn active" data-scale="2">
+              <strong>2x</strong>
+              <span>HD</span>
+            </button>
+            <button type="button" class="pill-btn" data-scale="4">
+              <strong>4x</strong>
+              <span>Print</span>
+            </button>
+            <button type="button" class="pill-btn" data-scale="8">
+              <strong>8x</strong>
+              <span>Ultra HD</span>
+            </button>
+          </div>
         </div>
 
+        <!-- Export Actions -->
+        <div class="action-bar">
+          <button type="button" id="btnDownload" class="btn-download">
+            Download Logo
+          </button>
+          <button type="button" id="btnCopy" class="btn-copy">
+            Copy PNG
+          </button>
+        </div>
       </section>
 
+      <!-- Right: Live Preview Stage -->
+      <section class="preview-panel">
+        <div class="preview-toolbar">
+          <span class="preview-title">Live Preview</span>
+          <div class="bg-switcher">
+            <button type="button" class="bg-btn active" data-bg="checker" title="Transparent Grid">Grid</button>
+            <button type="button" class="bg-btn" data-bg="light" title="White Background">White</button>
+            <button type="button" class="bg-btn" data-bg="dark" title="Dark Background">Dark</button>
+            <button type="button" class="bg-btn" data-bg="cream" title="Soft Cream (#F6EFE0)">Cream</button>
+            <button type="button" class="bg-btn" data-bg="kraft" title="Kraft Pouch">Kraft</button>
+          </div>
+        </div>
+        <div id="previewCanvas" class="preview-canvas bg-checker">
+          <div id="svgMount" class="svg-mount"></div>
+        </div>
+        <div class="preview-footer">
+          <span id="activeLogoLabel">Telugu Delicacies • Full Colour</span>
+          <span>•</span>
+          <span id="activeSummaryLabel">PNG • 2x</span>
+        </div>
+        <div id="brandSpecNote" class="brand-spec-note"></div>
+      </section>
     </main>
   </div>
 
-  <!-- Modal: Logo Elements Inspector & Configurator -->
-  <div id="elementConfigModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-dialog">
-      <!-- Modal Header -->
-      <div class="modal-header">
-        <div class="modal-title-group">
-          <div class="modal-title-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-              <polyline points="2 17 12 22 22 17"/>
-              <polyline points="2 12 12 17 22 12"/>
-            </svg>
-          </div>
-          <div>
-            <h2 id="modalTitle" class="modal-title">
-              <span id="modalTitleText">Configure Logo Elements</span>
-              <span id="modalElementCountBadge" class="status-pill">0 Detected</span>
-            </h2>
-            <div id="modalSubtitle" class="modal-subtitle">Choose which vector elements can be modified and name them for easy color customization.</div>
-          </div>
-        </div>
-        <button id="modalCloseBtn" class="modal-close-btn" aria-label="Close modal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="6" x2="6" y2="18"/>
-            <line x1="6" y1="6" x2="18" y2="18"/>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Modal Body -->
-      <div class="modal-body">
-        <!-- Left: Interactive Vector Preview -->
-        <div class="modal-preview-col">
-          <div class="modal-preview-box checkerboard">
-            <div id="modalPreviewSvg" class="modal-preview-svg-container">
-              <!-- Rendered SVG preview mounts here -->
-            </div>
-          </div>
-          <div class="modal-preview-hint">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="12" y1="16" x2="12" y2="12"/>
-              <line x1="12" y1="8" x2="12.01" y2="8"/>
-            </svg>
-            <span>Hover or click elements in the list to highlight in preview</span>
-          </div>
-        </div>
-
-        <!-- Right: Elements Configuration List -->
-        <div class="modal-elements-col">
-          <div class="modal-list-header">
-            <span class="modal-list-title">Customizable Elements</span>
-            <div class="modal-batch-actions">
-              <button id="btnSelectAllElements" class="batch-btn" type="button">Select All</button>
-              <button id="btnDeselectAllElements" class="batch-btn" type="button">Deselect All</button>
-            </div>
-          </div>
-
-          <div id="modalElementsScroll" class="modal-elements-scroll">
-            <!-- Dynamically populated element rows -->
-          </div>
-        </div>
-      </div>
-
-      <!-- Storage & Save Mode Section -->
-      <div class="modal-storage-section">
-        <div class="modal-storage-header">
-          <span class="modal-storage-label">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
-              <polyline points="17 21 17 13 7 13 7 21"/>
-              <polyline points="7 3 7 8 15 8"/>
-            </svg>
-            Storage & Save Destination
-          </span>
-          <div class="storage-mode-pills">
-            <button type="button" class="storage-mode-pill active" data-mode="permanent">
-              💾 Permanent Library
-            </button>
-            <button type="button" class="storage-mode-pill" data-mode="temporary">
-              ⏱️ Session Only
-            </button>
-            <button type="button" class="storage-mode-pill" data-mode="replace">
-              🔄 Replace Existing
-            </button>
-          </div>
-        </div>
-
-        <!-- Dropdown shown when 'Replace Existing' is selected -->
-        <div id="storageReplaceRow" class="storage-replace-row">
-          <span class="storage-replace-label">Target to Replace:</span>
-          <select id="storageReplaceSelect" class="storage-replace-select">
-            <!-- Dynamically populated with permanent & library logos -->
-          </select>
-        </div>
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="modal-footer">
-        <div class="modal-summary-text">
-          <span id="modalSelectedCountSummary"><strong>0</strong> elements selected for modification</span>
-        </div>
-        <div class="modal-actions">
-          <button id="btnCancelConfig" class="btn-modal-cancel" type="button">Cancel</button>
-          <button id="btnApplyConfig" class="btn-modal-primary" type="button">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span>Apply & Open in Studio</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main ES Module Script -->
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>
