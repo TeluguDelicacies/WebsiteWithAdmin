@@ -11,5 +11,9 @@
 # 2. Redirect old QR code links to root
 /sales/*    /:splat    301!
 
-# 3. Fallback all other unknown routes to sales.html to handle product rendering
+# 3. Shortlink routes
+/ty         /thankyou.html    200
+/ty/        /thankyou.html    200
+
+# 4. Fallback all other unknown routes to sales.html to handle product rendering
 /*          /sales.html    200
