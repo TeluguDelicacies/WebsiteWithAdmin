@@ -1304,6 +1304,7 @@ window.generateProductLink = function(product, variantQuantity) {
                          alt="${escapeHTML(product.product_name)}" 
                          class="product-image" 
                          loading="lazy"
+                         onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22%23f8fafc%22%2F%3E%3Ctext%20x%3D%22100%22%20y%3D%22106%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22600%22%20fill%3D%22%2394a3b8%22%3ETelugu%20Delicacies%3C%2Ftext%3E%3C%2Fsvg%3E';"
                          onclick="navigateToProduct('${product.slug || product.id}', 'fade')">
                     ${discountTag ? `<div class="card-badge-container">${discountTag}</div>` : ''}
                 </div>
@@ -1352,28 +1353,24 @@ window.generateProductLink = function(product, variantQuantity) {
                             </div>
                         </div>
 
+                        ${isDeliverable ? `
                         <div class="card-action-container">
-                            ${!isDeliverable ? `
-                                <button class="btn-add btn-undeliverable" disabled title="Delivery Unavailable">
-                                    <i class="fas fa-ban"></i> Delivery Unavailable
-                                </button>
-                            ` : `
-                                <!-- Add Button (Visible if Qty 0) -->
-                                <button class="btn-add" id="btn-add-${product.id}" 
-                                        style="${qty > 0 ? 'display:none !important;' : 'display:inline-flex !important;'}"
-                                        onclick="window.gridAddToCart('${product.id}')">
-                                    <i class="fas fa-plus"></i> ADD
-                                </button>
-                                
-                                <!-- Qty Counter (Visible if Qty > 0) -->
-                                <div class="qty-counter" id="qty-counter-${product.id}" 
-                                     style="${qty > 0 ? 'display:inline-flex !important;' : 'display:none !important;'}">
-                                    <button class="qty-btn" onclick="window.gridUpdateQty('${product.id}', -1)" aria-label="Decrease quantity">−</button>
-                                    <span class="qty-val" id="qty-val-${product.id}">${qty}</span>
-                                    <button class="qty-btn" onclick="window.gridUpdateQty('${product.id}', 1)" aria-label="Increase quantity">+</button>
-                                </div>
-                            `}
+                            <!-- Add Button (Visible if Qty 0) -->
+                            <button class="btn-add" id="btn-add-${product.id}" 
+                                    style="${qty > 0 ? 'display:none !important;' : 'display:inline-flex !important;'}"
+                                    onclick="window.gridAddToCart('${product.id}')">
+                                <i class="fas fa-plus"></i> ADD
+                            </button>
+                            
+                            <!-- Qty Counter (Visible if Qty > 0) -->
+                            <div class="qty-counter" id="qty-counter-${product.id}" 
+                                 style="${qty > 0 ? 'display:inline-flex !important;' : 'display:none !important;'}">
+                                <button class="qty-btn" onclick="window.gridUpdateQty('${product.id}', -1)" aria-label="Decrease quantity">−</button>
+                                <span class="qty-val" id="qty-val-${product.id}">${qty}</span>
+                                <button class="qty-btn" onclick="window.gridUpdateQty('${product.id}', 1)" aria-label="Increase quantity">+</button>
+                            </div>
                         </div>
+                        ` : ''}
                     </div>
 
                 </div>
