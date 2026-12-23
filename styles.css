@@ -7291,3 +7291,37 @@ Uses same card structure as sales page product grid
 .mobile-brand-carousel .brand-logo-item.active {
   opacity: 1;
 }
+
+/* ==========================================================================
+   STANDARDIZED FLUID SECTION SPACING SCALE
+   Uses rem (respects user font-size settings) + clamp() (scales smoothly
+   across mobile, tablet, desktop, and ultrawide resolutions).
+   ========================================================================== */
+:root {
+  --header-clearance: 72px;
+  --section-pad-y: clamp(1.75rem, 3vw, 2.75rem);
+  --section-pad-hero-top: calc(var(--header-clearance) + clamp(1.5rem, 3vw, 2.5rem));
+  --section-pad-hero-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.page-home .hero.hero-quick-commerce,
+.page-home #sec-hero {
+  padding-top: var(--section-pad-hero-top) !important;
+  padding-bottom: var(--section-pad-hero-bottom) !important;
+  min-height: clamp(14rem, 32vh, 22rem) !important;
+}
+
+.page-home #sec-ticker,
+.page-home #sec-combos,
+.page-home #sec-collections,
+.page-home #sec-testimonials,
+.page-home #sec-contact {
+  padding-top: var(--section-pad-y) !important;
+  padding-bottom: var(--section-pad-y) !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.page-home .footer {
+  padding-top: clamp(2rem, 3.5vw, 3rem) !important;
+}
